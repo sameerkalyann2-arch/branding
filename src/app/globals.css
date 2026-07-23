@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* =========================================================
+   THEMA 2.0 — Design System Tokens
+   ========================================================= */
+
+:root {
+  /* ---- Color ---- */
+  --bg: #0a0a0a;
+  --bg-raised: #111111;
+  --bg-surface: #141414;
+  --bg-light: #F3EEE5;
+  --fg: #F6F2EC;
+  --fg-muted: #9E9993;
+  --fg-dim: #6B6863;
+  --accent: #D7361F;
+  --accent-dim: rgba(215, 54, 31, 0.15);
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 160px;
+  --space-11: 220px;
+  --space-12: 300px;
+
+  /* ---- Typography Scale ---- */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: clamp(36px, 4vw, 48px);
+  --text-4xl: clamp(48px, 6vw, 72px);
+  --text-5xl: clamp(64px, 9vw, 120px);
+  --fluid-hero: clamp(72px, 12vw, 160px);
+
+  /* ---- Line Heights ---- */
+  --leading-none: 0.88;
+  --leading-tight: 0.95;
+  --leading-snug: 1.05;
+  --leading-normal: 1.5;
+
+  /* ---- Tracking ---- */
+  --tracking-tight: -0.04em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+  --tracking-widest: 0.12em;
+
+  /* ---- Border ---- */
+  --border: 1px solid rgba(246, 242, 236, 0.06);
+  --border-hover: 1px solid rgba(246, 242, 236, 0.14);
+  --border-accent: 1px solid var(--accent);
+
+  /* ---- Animation ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-light: var(--bg-light);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sg), ui-sans-serif, system-ui, sans-serif;
+  --text-fluid-hero: var(--fluid-hero);
+  --text-4xl: var(--text-4xl);
+  --text-5xl: var(--text-5xl);
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+
+html {
+  background: var(--bg);
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* =========================================================
+   Film Grain Overlay
+   ========================================================= */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+}
+
+/* =========================================================
+   Typography Classes
+   ========================================================= */
+
+.type-hero {
+  font-size: var(--fluid-hero);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 500;
+}
+
+.type-h1 {
+  font-size: var(--text-5xl);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 500;
+}
+
+.type-h2 {
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-snug);
+  font-weight: 500;
+}
+
+.type-h3 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+  font-weight: 500;
+}
+
+.type-h4 {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  font-weight: 500;
+}
+
+.type-body {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+}
+
+.type-body-sm {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  letter-spacing: var(--tracking-normal);
+}
+
+.type-meta {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.type-micro {
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* =========================================================
+   Layout
+   ========================================================= */
+
+.container-editorial {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-left: var(--space-7);
+    padding-right: var(--space-7);
+  }
+}
+
+@media (min-width: 1440px) {
+  .container-editorial {
+    padding-left: var(--space-9);
+    padding-right: var(--space-9);
+  }
+}
+
+/* =========================================================
+   Section Spacing
+   ========================================================= */
+
+.section-xl {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+.section-lg {
+  padding-top: var(--space-11);
+  padding-bottom: var(--space-11);
+}
+
+.section-md {
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-9);
+}
+
+@media (max-width: 768px) {
+  .section-xl { padding-top: var(--space-9); padding-bottom: var(--space-9); }
+  .section-lg { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .section-md { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+}
+
+/* =========================================================
+   Borders
+   ========================================================= */
+
+.rule {
+  border-bottom: var(--border);
+}
+
+.rule-top {
+  border-top: var(--border);
+}
+
+.rule-accent {
+  border-bottom: var(--border-accent);
+}
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.mask-reveal {
+  clip-path: inset(0 0 100% 0);
+}
+
+.mask-reveal-active {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* =========================================================
+   Focus
+   ========================================================= */
+
+:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Reduced Motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   Scrollbar
+   ========================================================= */
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(246, 242, 236, 0.1); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(246, 242, 236, 0.2); }
